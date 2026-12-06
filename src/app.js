@@ -7,6 +7,8 @@ const jobRoutes = require("./routes/jobRoutes");
 const resumeRoutes = require("./routes/resumeRoutes");
 const applicationRoutes = require("./routes/applicationRoutes");
 
+const connectDatabase = require("./middleware/dbMiddleware");
+
 const {
     notFound,
     errorHandler
@@ -14,8 +16,16 @@ const {
 
 const app = express();
 
+if (process.env.VERCEL) {
+    app.set("trust proxy", 1);
+}
+
 app.use(helmet());
 app.use(express.json({ limit: "100kb" }));
+
+if (process.env.VERCEL) {
+    app.use(connectDatabase);
+}
 
 app.use("/api/auth", authRoutes);
 app.use("/api/jobs", jobRoutes);
