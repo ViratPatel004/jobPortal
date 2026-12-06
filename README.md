@@ -156,10 +156,17 @@ Authorization: Bearer YOUR_JWT_TOKEN
 
 ## Postman Testing
 
-The Postman collection is available in the `postman` folder. Import it into Postman to test the API endpoints.
+The Postman collection is available in the `postman` folder.
+
+Import the collection into Postman and use the deployed
+API URL as the baseUrl variable.
+
+Register a new user, log in, select a sample PDF for
+resume upload and test the remaining endpoints.
 
 ## Deployment
 
 Platform: Render
 
-Live API URL: To be added after deployment.
+Live API URL: job-portal-clpi.vercel.app
+Health Check: job-portal-clpi.vercel.app/api/health
